@@ -1,0 +1,4 @@
+age_description,age_seconds,outcome
+23h59m59s old,86399,ACCEPTED
+24h00m01s old,86401,REJECTED
+24h00m00s old,86400,ACCEPTED

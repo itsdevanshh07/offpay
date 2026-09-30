@@ -54,6 +54,18 @@ public class DemoService {
      */
     public MeshPacket createPacket(String senderVpa, String receiverVpa,
                                    BigDecimal amount, String pin, int ttl) throws Exception {
+        Account account = accounts.findById(senderVpa)
+                .orElseThrow(() -> new IllegalArgumentException("Unknown sender VPA: " + senderVpa));
+
+        BigDecimal available = account.getBalance().subtract(account.getLockedAmount());
+        if (available.compareTo(amount) < 0) {
+            throw new IllegalStateException(
+                    "Insufficient available balance — funds already locked in a pending offline payment");
+        }
+
+        account.setLockedAmount(account.getLockedAmount().add(amount));
+        accounts.save(account);
+
         PaymentInstruction instruction = new PaymentInstruction(
                 senderVpa,
                 receiverVpa,

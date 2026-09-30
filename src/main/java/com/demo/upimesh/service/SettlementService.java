@@ -52,6 +52,8 @@ public class SettlementService {
         if (sender.getBalance().compareTo(amount) < 0) {
             log.warn("Insufficient balance: {} has ₹{}, tried to send ₹{}",
                     sender.getVpa(), sender.getBalance(), amount);
+            sender.setLockedAmount(sender.getLockedAmount().subtract(amount));
+            accounts.save(sender);
             return recordRejected(instruction, packetHash, bridgeNodeId, hopCount);
         }
 
@@ -59,6 +61,9 @@ public class SettlementService {
         receiver.setBalance(receiver.getBalance().add(amount));
         accounts.save(sender);
         accounts.save(receiver);
+
+        sender.setLockedAmount(sender.getLockedAmount().subtract(amount));
+        accounts.save(sender);
 
         Transaction tx = new Transaction();
         tx.setPacketHash(packetHash);

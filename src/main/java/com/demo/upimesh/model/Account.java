@@ -21,6 +21,9 @@ public class Account {
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal balance;
 
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal lockedAmount = BigDecimal.ZERO;
+
     @Version  // Optimistic locking — prevents lost updates on concurrent transfers
     private Long version;
 
@@ -40,6 +43,9 @@ public class Account {
 
     public BigDecimal getBalance() { return balance; }
     public void setBalance(BigDecimal balance) { this.balance = balance; }
+
+    public BigDecimal getLockedAmount() { return lockedAmount; }
+    public void setLockedAmount(BigDecimal lockedAmount) { this.lockedAmount = lockedAmount; }
 
     public Long getVersion() { return version; }
     public void setVersion(Long version) { this.version = version; }
